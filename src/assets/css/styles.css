@@ -116,10 +116,6 @@ LOGIN
 /*
 GENERAL
 */
-.card-header,
-.form-control {
-    border-color: #dddddd;
-}
 
 .bg-image {
     background-image: url(../img/login_background.jpg);

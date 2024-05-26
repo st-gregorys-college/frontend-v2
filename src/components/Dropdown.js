@@ -5,7 +5,7 @@ export default function Dropdown({ id, name, options, onChange }) {
          options.map(option => {
           return <option className="dropdown-item" value={option.value}>{option.name}</option>
          })
-       } 
+       }
     </select>
   );
 }

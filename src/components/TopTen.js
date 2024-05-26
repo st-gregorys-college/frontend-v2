@@ -1,188 +1,32 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'
+import axios from 'axios'
 
-import Card from "./Card";
-import Dropdown from "./Dropdown";
-import TopTenItem from './TopTenItem';
-import Modal from './Modal';
+import Card from "./Card"
+import Dropdown from "./Dropdown"
+import TopTenItem from './TopTenItem'
+import Modal from './Modal'
 
-import firebase from '../firebase';
+import {
+  API_URL,
+  PLACE_TEXT,
+  TOP_TEN_MODE_OPTIONS,
+  TOP_TEN_YEAR_GROUP_OPTIONS
+} from '../globals'
 
 export default function TopTen() {
-  const topTenModeOptions = [
-    {
-      name: 'Current',
-      value: 'current'
-    },
-    {
-      name: 'Total',
-      value: 'total' 
-    }
-  ];
+  const [topTenStudents, setTopTenStudents] = useState([])
 
-  const topTenYearGroupOptions = [
-    {
-      name: 'All Years',
-      value: 'all'
-    },
-    {
-      name: 'Year 7',
-      value: 7
-    },
-    {
-      name: 'Year 8',
-      value: 8
-    },
-    {
-      name: 'Year 9',
-      value: 9
-    },
-    {
-      name: 'Year 10',
-      value: 10
-    },
-    {
-      name: 'Year 11',
-      value: 12
-    },
-    {
-      name: 'Year 12',
-      value: 12
-    },
-  ];
+  const [showProfile, setShowProfile] = useState(false)
+  const [profileData, setProfileData] = useState({})
 
-  const placeText = [
-    {
-      place: 1,
-      sup: 'st'
-    },
-    {
-      place: 2,
-      sup: 'nd'
-    },
-    {
-      place: 3,
-      sup: 'rd'
-    },
-    {
-      place: 4,
-      sup: 'th'
-    },
-    {
-      place: 5,
-      sup: 'th'
-    },
-    {
-      place: 6,
-      sup: 'th'
-    },
-    {
-      place: 7,
-      sup: 'th'
-    },
-    {
-      place: 8,
-      sup: 'th'
-    },
-    {
-      place: 9,
-      sup: 'th'
-    },
-    {
-      place: 10,
-      sup: 'th'
-    }
-  ];
-
-  const _tempStudents = [
-    {
-      first_name: 'Cooper',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '150',
-      year_group: '12',
-      student_id: '63895'
-    },
-    {
-      first_name: 'Cristian',
-      last_name: 'LUSTRI',
-      house: 'Laurentian',
-      points: '100',
-      year_group: '12',
-      student_id: '64789'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    },
-    {
-      first_name: 'Spencer',
-      last_name: 'BELTRAMI',
-      house: 'Donovan',
-      points: '90',
-      year_group: '8',
-      student_id: '66540'
-    }
-  ];
-
-  const [topTenStudents, setTopTenStudents] = useState([]);
-  const [showProfile, setShowProfile] = useState(false);
-  const [profileData, setProfileData] = useState({});
+  const [mode, setMode] = useState(TOP_TEN_MODE_OPTIONS[0].value)
+  const [yearGroup, setYearGroup] = useState(TOP_TEN_YEAR_GROUP_OPTIONS[0].value)
 
   useEffect(async () => {
-    setTopTenStudents(_tempStudents);
-  }, []);
+    const { data: { data } } = await axios.get(API_URL + `/data/top?year=${yearGroup}&mode=${mode}`)
+
+    setTopTenStudents(data);
+  }, [mode, yearGroup]);
 
   const handleShowProfile = student => {
     setShowProfile(true);
@@ -190,14 +34,6 @@ export default function TopTen() {
   }
 
   const handleHideProfile = () => setShowProfile(false);
-
-  const topTenModeChange = e => {
-    const { value } = e.target;
-  }
-
-  const topTenYearGroupsChange = e => {
-    const { value } = e.target;
-  }
 
   return (
     <>
@@ -210,15 +46,17 @@ export default function TopTen() {
             <div className="col-auto" style={{padding: 0}}>
               <Dropdown
                 id="top-ten-mode-dropdown"
-                options={topTenModeOptions}
-                onChange={topTenModeChange}
+                options={TOP_TEN_MODE_OPTIONS}
+                value={mode}
+                onChange={e => setMode(e.target.value)}
               />
             </div>
             <div className="col-auto">
             <Dropdown
                 id="top-ten-year-dropdown"
-                options={topTenYearGroupOptions}
-                onChange={topTenYearGroupsChange}
+                options={TOP_TEN_YEAR_GROUP_OPTIONS}
+                value={yearGroup}
+                onChange={e => setYearGroup(e.target.value)}
               />
             </div>
           </div>
@@ -230,10 +68,11 @@ export default function TopTen() {
                 {
                   topTenStudents.slice(0, 5).map((student, i) => {
                     return <TopTenItem 
-                      place={placeText[i].place}
-                      sup={placeText[i].sup}
+                      place={PLACE_TEXT[i].place}
+                      sup={PLACE_TEXT[i].sup}
                       student={student}
                       click={handleShowProfile}
+                      mode={mode}
                     />
                   })
                 }
@@ -242,10 +81,11 @@ export default function TopTen() {
                 {
                   topTenStudents.slice(5, 10).map((student, i) => {
                     return <TopTenItem 
-                      place={placeText[i + 5].place}
-                      sup={placeText[i + 5].sup}
+                      place={PLACE_TEXT[i + 5].place}
+                      sup={PLACE_TEXT[i + 5].sup}
                       student={student}
                       click={handleShowProfile}
+                      mode={mode}
                     />
                   })
                 }

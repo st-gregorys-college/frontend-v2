@@ -76,10 +76,6 @@ export const loginAction = loginData => async (dispatch) => {
 
     let fullName = `${givenName} ${surname}`;
 
-    if (loginHint === 'training05@stgregs.nsw.edu.au') {
-      fullName = 'Cooper Beltrami';
-    }
-
     await firebase.auth().currentUser.updateProfile({
       displayName: fullName
     });
