@@ -12,8 +12,9 @@ import {
   TOP_TEN_MODE_OPTIONS,
   TOP_TEN_YEAR_GROUP_OPTIONS
 } from '../globals'
+import ProfileModal from './ProfileModal'
 
-export default function TopTen() {
+export default function TopTen({ loaded }) {
   const [topTenStudents, setTopTenStudents] = useState([])
 
   const [showProfile, setShowProfile] = useState(false)
@@ -26,14 +27,14 @@ export default function TopTen() {
     const { data: { data } } = await axios.get(API_URL + `/data/top?year=${yearGroup}&mode=${mode}`)
 
     setTopTenStudents(data);
+
+    loaded(true)
   }, [mode, yearGroup]);
 
   const handleShowProfile = student => {
     setShowProfile(true);
     setProfileData(student);
   }
-
-  const handleHideProfile = () => setShowProfile(false);
 
   return (
     <>
@@ -94,13 +95,10 @@ export default function TopTen() {
           </div>
         }
       />
-      <Modal
-        title={profileData.first_name + "'s profile"}
-        body={
-          <div></div>
-        }
-        onShow={showProfile}
-        onClose={handleHideProfile}
+      <ProfileModal
+        user={profileData}
+        showModal={setShowProfile}
+        isShowing={showProfile}
       />
     </>
   );

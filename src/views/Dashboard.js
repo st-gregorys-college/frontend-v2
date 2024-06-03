@@ -16,42 +16,35 @@ import HouseTotals from '../components/HouseTotals';
 import Footer from '../components/Footer';
 
 const Dashboard = props => {
-  const [isPageLoaded, setIsPageLoaded] = useState(false)
+  const [topTenLoaded, setTopTenLoaded] = useState(false)
+  const [yearTotalsLoaded, setYearTotalsLoaded] = useState(false)
+  const [houseTotalsLoaded, setHouseTotalsLoaded] = useState(false)
+  const [stageChallengeLoaded, setStageChallangeLoaded] = useState(false)
 
   localStorage.setItem('last-page', '/dashboard');
-
-  useEffect(async () => {
-    setTimeout(() => {
-      setIsPageLoaded(true);
-    }, 1000);
-  }, []);
 
   if (!props.authUser) return <Redirect to="/login" />
 
   return (
     <>
       {
-        isPageLoaded ?
-        <>
-          <Navbar />
-          <Header heading="Dashboard" subheading={props.authUser.email} />
-          <main className="pb-8 pb-md-11 mt-md-n6">
-            <div className="container-xl">
-              <div className="col-12 col-md-12">
-                <StudentSearch />
-                <TopTen />
-                <PointsBreakdown />
-                <StageChallenge />
-                <YearTotals />
-                <HouseTotals />
-              </div>
-            </div>
-          </main>
-          <Footer />
-        </>
-        :
-        <PageLoader />
+        (topTenLoaded && yearTotalsLoaded && houseTotalsLoaded && stageChallengeLoaded) ? <></> : <PageLoader />
       }
+      <Navbar />
+      <Header heading="Dashboard" subheading={props.authUser.email} />
+      <main className="pb-8 pb-md-11 mt-md-n6">
+        <div className="container-xl">
+          <div className="col-12 col-md-12">
+            <StudentSearch />
+            <TopTen loaded={setTopTenLoaded} />
+            <PointsBreakdown />
+            <StageChallenge loaded={setStageChallangeLoaded} />
+            <YearTotals loaded={setYearTotalsLoaded} />
+            <HouseTotals loaded={setHouseTotalsLoaded} />
+          </div>
+        </div>
+      </main>
+      <Footer />
     </>
   );
 }

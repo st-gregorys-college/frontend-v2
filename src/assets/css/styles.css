@@ -141,3 +141,25 @@ select {
     height: 40px;
     margin-right: 14px;
 }
+
+.search-avatar {
+    width: 50px;
+    height: 50px;
+    margin-right: 12px;
+    border-radius: 50px;
+    background-size: 90%;
+    background-position-x: center;
+    background-color: #e8e9eb;
+}
+
+.accordion-button:after {
+    display: none !important;
+}
+
+.accordion-button {
+    padding: 10px;
+}
+
+.accordion-body {
+    border-top: 1px solid #f1f4f8;
+}

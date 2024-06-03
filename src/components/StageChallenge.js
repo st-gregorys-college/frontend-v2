@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react"
+import axios from "axios"
 
-import Card from "./Card";
-import Dropdown from "./Dropdown";
-import { Bar } from 'react-chartjs-2';
+import Card from "./Card"
+import Dropdown from "./Dropdown"
+import { Bar } from 'react-chartjs-2'
 
 import {
   API_URL,
   STAGES,
   STAGE_OPTIONS
-} from "../globals";
+} from "../globals"
 
-export default function StageChallenge() {
+export default function StageChallenge({ loaded }) {
   const [stage, setStage] = useState(4)
   const [chartData, setChartData] = useState({})
   const [chartAnimation, setChartAnimation] = useState(false)
@@ -55,6 +55,8 @@ export default function StageChallenge() {
         data: data
       }]
     })
+
+    loaded(true)
   }, [stage])
 
   return (

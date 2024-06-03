@@ -2,8 +2,6 @@ import { Accordion } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Card from '../components/Card';
 
-import Homeroom from "../views/Homeroom";
-
 export default function HomeroomList() {
   const homeroomYears = [7, 8, 9, 10, 11, 12];
   const homeroomLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
